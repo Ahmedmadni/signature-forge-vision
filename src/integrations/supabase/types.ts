@@ -183,6 +183,27 @@ export type Database = {
           },
         ]
       }
+      document_review_access_state: {
+        Row: {
+          id: string
+          message: string
+          status: number
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          message: string
+          status: number
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          message?: string
+          status?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       document_versions: {
         Row: {
           created_at: string
@@ -565,6 +586,7 @@ export type Database = {
           unlimited: boolean
         }[]
       }
+      delete_own_account: { Args: never; Returns: undefined }
       get_usage_status: {
         Args: never
         Returns: {

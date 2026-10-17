@@ -92,8 +92,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "وقِّع — تطبيق توقيع ملفات PDF إلكترونيًا" },
       { name: "twitter:description", content: "تطبيق بسيط لتوقيع ملفات PDF: ارفع الملف، ضع توقيعك، واحفظ المستند الموقّع على جهازك خلال ثوانٍ." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/962aea09-e8ad-4f12-949b-97f00a69ae5c/id-preview-66aaff2b--ab29f99d-ffe2-4ce8-982b-a3d244bd59c1.lovable.app-1783244124996.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/962aea09-e8ad-4f12-949b-97f00a69ae5c/id-preview-66aaff2b--ab29f99d-ffe2-4ce8-982b-a3d244bd59c1.lovable.app-1783244124996.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

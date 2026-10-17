@@ -1,0 +1,3 @@
+- [ ] Add secure AI text and document-detail extraction with streamed results.
+- [ ] Add Arabic review screen and scanner/home entry points.
+- [ ] Verify PDF/image review, cancellation, validation, and security update.
