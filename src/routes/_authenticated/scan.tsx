@@ -46,6 +46,7 @@ import {
 } from "@/lib/scan-settings";
 import { saveFile } from "@/lib/save-file";
 import { setPendingFile } from "@/lib/pending-file";
+import { setPendingReview } from "@/lib/document-review";
 import { toast } from "sonner";
 import { playSfx, haptic } from "@/lib/sfx";
 import { moveItem, nextQuarterTurn } from "@/lib/scan-page-order";
@@ -60,6 +61,10 @@ export const Route = createFileRoute("/_authenticated/scan")({
         name: "description",
         content: "صوّر عدة صفحات، وسيتم اكتشاف الحدود وقص كل صفحة تلقائيًا ثم حفظها في ملف PDF واحد عالي الدقة.",
       },
+      { property: "og:title", content: "الماسح الضوئي — وقِّع" },
+      { property: "og:description", content: "مسح الصفحات وتحسينها وحفظها في PDF عالي الدقة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ScanPage,
@@ -358,6 +363,17 @@ function ScanPage() {
     }
   };
 
+  const reviewNow = async () => {
+    if (!pages.length || saving) return;
+    setSaving(true);
+    try {
+      const blob = await makePdf();
+      setPendingReview(new File([blob], "مسح-للمراجعة.pdf", { type: "application/pdf" }));
+      navigate({ to: "/review" });
+    } catch { toast.error("تعذّر تجهيز المستند للمراجعة"); }
+    finally { setSaving(false); }
+  };
+
   if (draft) {
     return (
       <div className="space-y-4">
@@ -628,6 +644,9 @@ function ScanPage() {
             </Button>
             <Button onClick={signNow} disabled={saving} variant="outline" size="lg" className="w-full">
               <PenLine className="h-4 w-4" /> توقيع المستند الآن
+            </Button>
+            <Button onClick={reviewNow} disabled={saving || busy !== null} variant="outline" size="lg" className="w-full">
+              <Wand2 className="h-4 w-4" /> مراجعة بالذكاء الاصطناعي
             </Button>
           </div>
         </section>

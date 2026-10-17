@@ -155,7 +155,11 @@ function HomePage() {
       </Link>
 
 
-      <section className="rise-in rounded-3xl border border-border bg-card/60 p-4 shadow-elegant">
+       <Button asChild variant="outline" className="w-full">
+         <Link to="/review"><FileUp className="h-4 w-4" /> مراجعة مستند بالذكاء الاصطناعي</Link>
+       </Button>
+
+       <section className="rise-in rounded-3xl border border-border bg-card/60 p-4 shadow-elegant">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold">حصتك اليومية</h2>
           <span className="text-xs text-muted-foreground">

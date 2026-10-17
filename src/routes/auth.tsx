@@ -11,7 +11,14 @@ import { toast } from "sonner";
 import { isAndroidNativeAuth, NATIVE_AUTH_REDIRECT, startNativeGoogleSignIn } from "@/lib/native-auth";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "تسجيل الدخول — وقِّع" }] }),
+  head: () => ({ meta: [
+    { title: "تسجيل الدخول — وقِّع" },
+    { name: "description", content: "سجّل الدخول لحساب وقِّع وحفظ توقيعك واستخدام مراجعة المستندات." },
+    { property: "og:title", content: "تسجيل الدخول — وقِّع" },
+    { property: "og:description", content: "الدخول إلى حسابك في تطبيق وقِّع." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AuthPage,
 });
 
