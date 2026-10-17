@@ -77,7 +77,10 @@ export async function handleDocumentReview(request: Request): Promise<Response> 
   const iterator = call.result.fullStream[Symbol.asyncIterator]();
   // Start upstream before committing HTTP headers so denials preserve their status.
   let first: Awaited<ReturnType<typeof iterator.next>>;
-  try { first = await iterator.next(); }
+  try {
+    first = await iterator.next();
+    while (!first.done && (first.value.type === "start" || first.value.type === "start-step")) first = await iterator.next();
+  }
   catch {
     request.signal.removeEventListener("abort", onAbort);
     if (abort.signal.aborted) return new Response(null, { status: 499 });
