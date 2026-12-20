@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -21,17 +21,18 @@ export type Database = {
           created_at: string
           id: string
           ip_address: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           target: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           category?: string
           created_at?: string
           id?: string
           ip_address?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           target?: string | null
           user_id: string
         }
@@ -41,7 +42,7 @@ export type Database = {
           created_at?: string
           id?: string
           ip_address?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           target?: string | null
           user_id?: string
         }
@@ -59,6 +60,7 @@ export type Database = {
           valid_from: string
           valid_until: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fingerprint: string
@@ -91,7 +93,7 @@ export type Database = {
           field_type: string
           h_pct: number
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           opacity: number
           page_number: number
           rotation: number
@@ -102,6 +104,7 @@ export type Database = {
           x_pct: number
           y_pct: number
         }
+        ComputedFields: never
         Insert: {
           checked?: boolean | null
           created_at?: string
@@ -109,7 +112,7 @@ export type Database = {
           field_type: string
           h_pct?: number
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           opacity?: number
           page_number: number
           rotation?: number
@@ -127,7 +130,7 @@ export type Database = {
           field_type?: string
           h_pct?: number
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           opacity?: number
           page_number?: number
           rotation?: number
@@ -157,6 +160,7 @@ export type Database = {
           updated_at: string
           width_ratio: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_id: string
@@ -190,6 +194,7 @@ export type Database = {
           status: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           message: string
@@ -209,7 +214,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           document_id: string
-          fields_snapshot: Json
+          fields_snapshot: NonNullable<Json>
           file_path: string | null
           id: string
           kind: string
@@ -219,11 +224,12 @@ export type Database = {
           page_count: number | null
           version_number: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
           document_id: string
-          fields_snapshot?: Json
+          fields_snapshot?: NonNullable<Json>
           file_path?: string | null
           id?: string
           kind?: string
@@ -237,7 +243,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           document_id?: string
-          fields_snapshot?: Json
+          fields_snapshot?: NonNullable<Json>
           file_path?: string | null
           id?: string
           kind?: string
@@ -265,12 +271,13 @@ export type Database = {
           id: string
           owner_id: string
           page_count: number
-          recipients: Json
+          recipients: NonNullable<Json>
           size_bytes: number
           status: Database["public"]["Enums"]["doc_status"]
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_path?: string | null
@@ -278,7 +285,7 @@ export type Database = {
           id?: string
           owner_id: string
           page_count?: number
-          recipients?: Json
+          recipients?: NonNullable<Json>
           size_bytes?: number
           status?: Database["public"]["Enums"]["doc_status"]
           title: string
@@ -291,7 +298,7 @@ export type Database = {
           id?: string
           owner_id?: string
           page_count?: number
-          recipients?: Json
+          recipients?: NonNullable<Json>
           size_bytes?: number
           status?: Database["public"]["Enums"]["doc_status"]
           title?: string
@@ -309,6 +316,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           expires_at?: string | null
           external_ref?: string | null
@@ -336,16 +344,17 @@ export type Database = {
           document_id: string
           field_id: string
           id: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           version: number
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
           document_id: string
           field_id: string
           id?: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           version: number
         }
         Update: {
@@ -354,7 +363,7 @@ export type Database = {
           document_id?: string
           field_id?: string
           id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           version?: number
         }
         Relationships: [
@@ -384,6 +393,7 @@ export type Database = {
           job_title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           company?: string | null
@@ -414,6 +424,7 @@ export type Database = {
           owner_id: string
           type: Database["public"]["Enums"]["sig_type"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_url?: string | null
@@ -444,6 +455,7 @@ export type Database = {
           team_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -480,6 +492,7 @@ export type Database = {
           owner_id: string
           plan: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -501,18 +514,19 @@ export type Database = {
           category: string
           created_at: string
           description: string | null
-          fields: Json
+          fields: NonNullable<Json>
           id: string
           owner_id: string
           title: string
           updated_at: string
           usage_count: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
           description?: string | null
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           owner_id: string
           title: string
@@ -523,7 +537,7 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string | null
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           owner_id?: string
           title?: string
@@ -539,6 +553,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           day?: string
           pages_used?: number
@@ -559,6 +574,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -586,9 +602,12 @@ export type Database = {
           unlimited: boolean
         }[]
       }
-      delete_own_account: { Args: never; Returns: undefined }
+      delete_own_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_usage_status: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           daily_limit: number
           pages_used: number
