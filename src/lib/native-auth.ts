@@ -89,11 +89,15 @@ export async function watchNativeAuthLinks(
     return async () => undefined;
   }
   const pending = new Set<string>();
+  const completed = new Set<string>();
   const handle = async (url: string) => {
-    if (!isNativeAuthCallback(url) || pending.has(url)) return;
+    if (!isNativeAuthCallback(url) || pending.has(url) || completed.has(url)) return;
     pending.add(url);
     try {
       if (await completeNativeAuth(url)) {
+        // Android may deliver the same intent again after a cold launch. A PKCE
+        // code is single-use, so never exchange a completed callback twice.
+        completed.add(url);
         void Browser.close().catch(() => undefined);
         onSuccess();
       }

@@ -30,7 +30,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="com.ahmedelmadni.waqqi"
                       android:host="auth"
-                      android:pathPrefix="/callback" />
+                      android:path="/callback" />
             </intent-filter>
 
         </activity>

@@ -102,6 +102,37 @@ describe("Native Google authentication return", () => {
     callback?.({ url: NATIVE_AUTH_REDIRECT + "?code=return-to-app" });
     await vi.waitFor(() => expect(success).toHaveBeenCalledTimes(1));
     expect(error).not.toHaveBeenCalled();
+    expect(mocks.close).toHaveBeenCalledTimes(1);
+    await stop();
+  });
+
+  it("completes an OAuth callback that cold-starts the Android app", async () => {
+    mocks.getLaunchUrl.mockResolvedValue({ url: NATIVE_AUTH_REDIRECT + "?code=cold-start" });
+    const success = vi.fn();
+    const error = vi.fn();
+    const stop = await watchNativeAuthLinks(success, error);
+    await vi.waitFor(() => expect(success).toHaveBeenCalledTimes(1));
+    expect(mocks.exchangeCodeForSession).toHaveBeenCalledWith("cold-start");
+    expect(error).not.toHaveBeenCalled();
+    await stop();
+  });
+
+  it("does not exchange the same one-time callback code twice", async () => {
+    let callback: ((ev: { url: string }) => void) | undefined;
+    mocks.addListener.mockImplementation(async (_event: string, listener: (ev: { url: string }) => void) => {
+      callback = listener;
+      return { remove: vi.fn() };
+    });
+    const success = vi.fn();
+    const error = vi.fn();
+    const stop = await watchNativeAuthLinks(success, error);
+    const url = NATIVE_AUTH_REDIRECT + "?code=single-use";
+    callback?.({ url });
+    await vi.waitFor(() => expect(success).toHaveBeenCalledTimes(1));
+    callback?.({ url });
+    await vi.waitFor(() => expect(mocks.close).toHaveBeenCalledTimes(1));
+    expect(mocks.exchangeCodeForSession).toHaveBeenCalledTimes(1);
+    expect(error).not.toHaveBeenCalled();
     await stop();
   });
 });
