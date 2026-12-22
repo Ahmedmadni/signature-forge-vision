@@ -42,7 +42,10 @@ export function MobileShell({ children }: { children: ReactNode }) {
         <DeveloperFooter />
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/95 backdrop-blur-xl">
+      <nav
+        aria-label="التنقل الرئيسي"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/95 backdrop-blur-xl"
+      >
         <div className="mx-auto grid w-full max-w-2xl grid-cols-4">
           {nav.map((item) => {
             const active = path.startsWith(item.to);
