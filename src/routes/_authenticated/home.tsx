@@ -21,7 +21,11 @@ export const Route = createFileRoute("/_authenticated/home")({
       { property: "og:title", content: "وقِّع — توقيع ملفات PDF في ثوانٍ" },
       { property: "og:description", content: "ارفع ملف PDF، ضع توقيعك بإصبعك، واحفظ المستند الموقّع مباشرة على جهازك." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://signature-forge-vision.lovable.app/home" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://signature-forge-vision.lovable.app/home" },
     ],
   }),
   component: HomePage,
