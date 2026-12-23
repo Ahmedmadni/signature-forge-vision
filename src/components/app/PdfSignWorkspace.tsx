@@ -268,7 +268,7 @@ export function PdfSignWorkspace({ file, signature, onRequestSignature, onDone }
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-border bg-card/60 px-3 py-2">
+      <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card/60 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
             <ChevronRight className="h-4 w-4" />
