@@ -601,7 +601,13 @@ function ScanPage() {
             {pages.map((page, index) => (
               <div key={page.id} className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
                 <div className="relative">
-                  <img src={page.preview} alt={`صفحة ${index + 1}`} className="aspect-[3/4] w-full bg-muted/20 object-contain" />
+                  <img
+                    src={page.preview}
+                    alt={`صفحة ${index + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[3/4] w-full bg-muted/20 object-contain"
+                  />
                   <span className="absolute start-2 top-2 rounded-full bg-background/90 px-2 py-1 text-[11px] shadow-sm">
                     {index + 1}
                   </span>
