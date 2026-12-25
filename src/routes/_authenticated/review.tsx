@@ -111,7 +111,10 @@ function ReviewPage() {
       <div className="flex items-center justify-between gap-2"><p className="flex items-center gap-2 text-sm"><Loader2 className="size-4 animate-spin" />{receiving ? "جارٍ استخراج النص والتفاصيل…" : "جارٍ قراءة المستند…"}</p><Button size="sm" variant="outline" onClick={() => active.current?.abort()}><Square />إيقاف</Button></div>
       {thinking && <details><summary className="text-xs text-muted-foreground">ملاحظات المعالجة</summary><p className="mt-2 max-h-36 overflow-auto whitespace-pre-wrap text-xs text-muted-foreground">{thinking}</p></details>}
     </section>}
-    {error && <p role="alert" className="break-words border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
+    {error && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+      <p className="min-w-0 flex-1 break-words">{error}</p>
+      {file && consent && user && <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => void analyze()}>إعادة المحاولة</Button>}
+    </div>}
     {result && <section className="space-y-4">
       <div><p className="text-xs text-primary">{result.documentType ?? "مستند"}</p><h2 className="mt-1 break-words font-display text-lg font-semibold">{result.title ?? file?.name}</h2><p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed">{result.summary}</p></div>
       <p className="text-xs text-muted-foreground">نتائج آلية قد تحتوي أخطاء. راجع النص والقيم مع المستند الأصلي قبل الاعتماد عليها.</p>
