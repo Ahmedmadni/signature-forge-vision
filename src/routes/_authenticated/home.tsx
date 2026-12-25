@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileUp, PenLine, ShieldCheck, Zap, ArrowRight, ScanLine } from "lucide-react";
+import { FileUp, PenLine, ShieldCheck, Zap, ArrowLeft, ScanLine } from "lucide-react";
 import { takePendingFile } from "@/lib/pending-file";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -155,7 +155,7 @@ function HomePage() {
           <p className="text-sm font-semibold">مسح ورقة بالكاميرا</p>
           <p className="text-xs text-muted-foreground">كشف تلقائي للحواف وتحسين الجودة ثم حفظ PDF</p>
         </div>
-        <ArrowRight className="h-4 w-4 text-muted-foreground" />
+        <ArrowLeft className="h-4 w-4 text-muted-foreground" />
       </Link>
 
 
@@ -195,7 +195,7 @@ function HomePage() {
             <img src={signature.data_url} alt="التوقيع الافتراضي" className="h-10 max-w-24 object-contain" />
           ) : (
             <Button size="sm" variant="outline" onClick={() => setSheet(true)}>
-              إنشاء <ArrowRight className="h-4 w-4" />
+              إنشاء <ArrowLeft className="h-4 w-4" />
             </Button>
           )}
         </div>
