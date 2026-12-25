@@ -171,7 +171,7 @@ export function SignatureCapture({ onConfirm, saving, confirmLabel = "حفظ ا�
 
       {tab === "type" && (
         <div className="space-y-3">
-          <Input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="اكتب اسمك" />
+          <Input aria-label="الاسم في التوقيع" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="اكتب اسمك" />
           <div className="grid grid-cols-2 gap-2">
             {FONTS.map((f) => (
               <button
