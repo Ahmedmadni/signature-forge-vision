@@ -27,7 +27,7 @@ export const Route = createFileRoute("/_authenticated/signature")({
 });
 
 function SignaturePage() {
-  const { data, isLoading } = useSignatures();
+  const { data, isLoading, isError, isFetching, refetch } = useSignatures();
   const invalidate = useInvalidateSignatures();
   const [saving, setSaving] = useState(false);
 
@@ -61,7 +61,16 @@ function SignaturePage() {
       <section className="space-y-2">
         <h2 className="text-sm font-semibold">التوقيعات المحفوظة</h2>
         {isLoading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
-        {!isLoading && !data?.length && (
+        {isError && (
+          <div className="space-y-2">
+            <p role="alert" className="text-sm text-muted-foreground">تعذّر تحميل التوقيعات المحفوظة.</p>
+            <Button variant="outline" size="sm" disabled={isFetching} onClick={() => void refetch()}>
+              {isFetching && <Loader2 className="h-4 w-4 animate-spin" />}
+              إعادة المحاولة
+            </Button>
+          </div>
+        )}
+        {!isLoading && !isError && !data?.length && (
           <p className="text-sm text-muted-foreground">لا توجد توقيعات محفوظة بعد.</p>
         )}
         {data?.map((s) => (
