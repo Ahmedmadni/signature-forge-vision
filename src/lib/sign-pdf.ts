@@ -8,6 +8,22 @@ export interface Placement {
   image: string; // data URL
 }
 
+/** Resize a placed signature without letting any part leave the visible page. */
+export function resizeSignaturePlacement(placement: Placement, delta: number): Placement {
+  const heightPerWidth = placement.hPct / placement.wPct;
+  // Preserve the image aspect ratio; very tall signatures must also fit vertically.
+  const maxWidth = Math.min(0.95, 1 / heightPerWidth);
+  const wPct = Math.min(Math.max(placement.wPct + delta, 0.08), maxWidth);
+  const hPct = Math.min(1, wPct * heightPerWidth);
+  return {
+    ...placement,
+    wPct,
+    hPct,
+    xPct: Math.max(0, Math.min(placement.xPct, 1 - wPct)),
+    yPct: Math.max(0, Math.min(placement.yPct, 1 - hPct)),
+  };
+}
+
 interface PageBox {
   x: number;
   y: number;

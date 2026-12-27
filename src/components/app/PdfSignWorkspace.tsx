@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { usePdfDocument, PdfPageCanvas } from "@/lib/pdf-view";
 import type { Placement } from "@/lib/sign-pdf";
-import { buildSignedPdf } from "@/lib/sign-pdf";
+import { buildSignedPdf, resizeSignaturePlacement } from "@/lib/sign-pdf";
 import { saveFile } from "@/lib/save-file";
 import { consumePages, restoreFailedGuestSave, useInvalidateUsage } from "@/lib/usage";
 import { Button } from "@/components/ui/button";
@@ -161,12 +161,7 @@ export function PdfSignWorkspace({ file, signature, onRequestSignature, onDone }
 
   const resize = (id: string, delta: number) =>
     setPlacements((list) =>
-      list.map((p) => {
-        if (p.id !== id) return p;
-        const wPct = Math.min(Math.max(p.wPct + delta, 0.08), 0.95);
-        const scale = wPct / p.wPct;
-        return { ...p, wPct, hPct: p.hPct * scale };
-      }),
+      list.map((p) => (p.id === id ? resizeSignaturePlacement(p, delta) : p)),
     );
 
   const onPointerMove = (e: React.PointerEvent) => {
