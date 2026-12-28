@@ -49,7 +49,7 @@ jobs:
   android-sync:
     name: Android Capacitor sync
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     needs: quality
     env:
       WAQQI_VERSION_CODE: ${{ github.run_number }}
@@ -137,4 +137,35 @@ jobs:
           name: waqqi-release-aab-unsigned
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Assemble Android instrumentation APK
+        run: |
+          cd android
+          ./gradlew :app:assembleDebugAndroidTest --no-daemon
+
+      - name: Enable KVM for Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Android native runtime smoke (API 35)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash scripts/android-runtime-smoke.sh
+
+      - name: Upload Android runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: waqqi-android-runtime-smoke
+          path: android-runtime-smoke/
+          if-no-files-found: warn
           retention-days: 7
