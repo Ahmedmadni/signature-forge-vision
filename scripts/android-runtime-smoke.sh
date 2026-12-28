@@ -6,6 +6,7 @@ APK="android/app/build/outputs/apk/debug/app-debug.apk"
 TEST_APK="android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
 RESULT_DIR="android-runtime-smoke"
 mkdir -p "$RESULT_DIR"
+sha256sum -c "$RUNNER_TEMP/waqqi-debug-apk.sha256"
 sha256sum "$APK" | tee "$RESULT_DIR/apk-sha256.txt"
 
 adb wait-for-device

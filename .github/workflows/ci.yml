@@ -98,6 +98,7 @@ jobs:
           echo "$BADGING" | grep -F "package: name='com.ahmedelmadni.waqqi'"
           echo "$BADGING" | grep -F "versionCode='$WAQQI_VERSION_CODE'"
           echo "$BADGING" | grep -F "versionName='$WAQQI_VERSION_NAME'"
+          sha256sum "$APK" > "$RUNNER_TEMP/waqqi-debug-apk.sha256"
 
           PERMISSIONS="$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions "$APK")"
           echo "$PERMISSIONS"
