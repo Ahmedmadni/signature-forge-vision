@@ -36,6 +36,11 @@
 - حصص استخدام يومية عبر `usage_days` و`entitlements`.
 - Paywall UI عند انتهاء الحصة.
 
+### مراجعة المستند الاختيارية بالذكاء الاصطناعي
+- مسار `/review` موجود لاستخراج النص والتفاصيل بواسطة Lovable AI، بعد تسجيل الدخول والموافقة الصريحة على إرسال الملف.
+- لا يغيّر هذا المسار المعالجة المحلية للمسح والتوقيع؛ المستند ونتيجته لا يُحفظان تلقائيًا في قاعدة الحساب.
+- يلزم التحقق من إتاحة الخدمة وإعداداتها على بيئة الإنتاج؛ لا نعتبرها OCR محليًا أو خدمة مضمونة.
+
 > الدفع الفعلي والاشتراكات التجارية غير منفذة حتى الآن. لا يعرض إصدار Android الحالي إعلانات ولا يطلب Advertising ID.
 
 ## ما لا يقدمه المنتج حاليًا
@@ -44,7 +49,7 @@
 
 غير منفذ حاليًا:
 - PAdES / PKI / X.509 / trusted timestamp.
-- OCR وAI document recognition.
+- OCR محلي أو قابلية مراجعة المستند بالذكاء الاصطناعي دون اتصال.
 - AI signature placement أو AI-generated signatures.
 - دعم كامل لـ DOCX/XLSX.
 - Billing فعلي (Stripe أو Google Play Billing).
@@ -147,7 +152,7 @@ npm run android:sync
 .github/workflows/ci.yml
 ```
 
-ويشغّل TypeScript typecheck ثم lint ثم build، وبعد نجاحها يتحقق من Capacitor Android sync.
+يشغّل TypeScript typecheck وlint وVitest وRelease preflight وبناء الويب، ثم يتحقق من Android sync وAPK/AAB والتوقيع التجريبي. بوابة المحاكي تفحص APK نفسه وهو مثبت دون اتصال (هوية التطبيق، إذناته، بدء Native shell وCapacitor plugins، مسار رد OAuth دون تسجيل دخول، ومشاركة ملف مصطنع عبر FileProvider). لا تثبت هذه البوابة تشغيل الواجهة المستضافة أو الكاميرا على هاتف حقيقي.
 
 ## Production checklist
 

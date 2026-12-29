@@ -279,3 +279,14 @@ com.ahmedelmadni.waqqi://auth/callback
 - داخل Android المدعوم يظل ML Kit هو المسار الأساسي. عند غياب الإضافة/الخدمات يظهر تشخيص واضح وخيار «فتح ماسح الويب يدويًا» بدل التحويل الصامت إلى الماسح القديم.
 
 يجب اختبار الشاشة على هاتف قصير وطويل مع أشرطة النظام ولوحة المفاتيح، واختبار Google ML Kit الأصلي لأن المعاينة البطيئة تعني غالبًا أن الجهاز يستخدم ماسح الويب.
+
+## 10) فحص APK في المحاكي مقابل قبول الهاتف
+
+بوابة CI للمحاكي API 35 تثبت APK debug نفسه بعد بناء Android. يشغّل الاختبار دون اتصال لتجنب الاعتماد على واجهة إنتاج متغيرة أو إرسال بيانات إليها، ويتحقق من:
+
+- الهوية والصلاحيات ومنع backup وAdvertising ID.
+- تطابق مسار رد OAuth مع MainActivity دون تنفيذ تسجيل دخول.
+- تشغيل MainActivity وWebView وتسجيل App وBrowser وDocumentScanner وFilesystem وShare في Capacitor.
+- قراءة URI لمشاركة ملف مصطنع فقط من app cache عبر FileProvider.
+
+أرفق CI مخرجات instrumentation وSHA-256 للـAPK في `waqqi-android-runtime-smoke` عند تشغيل البوابة. لا تعتبر اختبار المحاكي بديلًا عن فتح واجهة Lovable المستضافة، Google ML Kit Camera، مسح 5–10 صفحات فعلية، حفظ/فتح PDF في قارئ مستقل، مشاركة Documents على الهاتف، أو Google OAuth الفعلي. تمثيل واجهة Android الحالية يحتاج اتصالًا، لا يُقدّم كتطبيق Offline مستقل.
